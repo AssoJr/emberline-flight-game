@@ -37,3 +37,14 @@ diinflasi. Gerbang Nendang: judul twist+angka PASS, scope paritas
 PASS, twist mengubah cara main PASS, bukti angka PASS, kalibrasi:
 lapangan edisi ini baru 14 submission saat buka, 50 paid — peluang
 masuk zona bayar realistis bila art chase dinilai setara.
+
+## Poles malam 20 Des (izin Andi, rendering-only)
+Tanah irregular + jalan tanah + sungai highlight + kabut lembah,
+desa/ring diperbesar terbaca, cap salju asimetris + bayangan lereng,
+sayap dihedral dipersempit, title diringkas satu baris scope.
+Fisika/HUD heading/touch tidak disentuh. Tes ulang: ALL PASS
+42/42 surat, 10/12 landing, touch==keyboard, heading 090→270.
+Screenshot render ulang asli 4x tepat 1280x480, 70-99 KB.
+Skor struktur jujur sesudah poles: ~12/14 (momen desa/ring dan
+kedalaman tanah naik; tetap art canvas, bukan foto/3D).
+Belum submit; submit rencana 21 Des 18.07 WITA.

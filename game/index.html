@@ -342,6 +342,74 @@ function drawGliderChase(f){
   const xx=cx+side*(330+hash(i)*170);ctx.globalAlpha=.14+hash(i+3)*.2;
   ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-side*46,yy+7);ctx.stroke();}
  ctx.globalAlpha=1;}
+
+/* Cinematic grade (rendering only): god-rays, anamorphic flare,
+   foreground depth silhouettes, film grain, warm/teal grade.
+   Drawn under HUD/touch so brief slots stay readable. */
+function drawCinematic(f,horizon){
+ /* sun god-rays fanning from the dusk glow */
+ ctx.save();ctx.globalCompositeOperation='screen';
+ for(let i=0;i<5;i++){const a=-.42+i*.2+Math.sin(f.t*.13+i)*.012;
+  const len=760+hash(i*3.1)*260,wid=.028+hash(i+5)*.03;
+  const g=ctx.createLinearGradient(980,horizon,980+Math.cos(a)*len,horizon+Math.sin(a)*len);
+  g.addColorStop(0,'rgba(255,178,92,.075)');g.addColorStop(1,'rgba(255,140,60,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(980,horizon);
+  ctx.lineTo(980+Math.cos(a-wid)*len,horizon+Math.sin(a-wid)*len);
+  ctx.lineTo(980+Math.cos(a+wid)*len,horizon+Math.sin(a+wid)*len);
+  ctx.closePath();ctx.fill();}
+ /* anamorphic horizontal flare through the sun + village lanterns */
+ let g=ctx.createLinearGradient(120,0,1240,0);
+ g.addColorStop(0,'rgba(255,170,90,0)');g.addColorStop(.72,'rgba(255,190,110,.20)');
+ g.addColorStop(.8,'rgba(255,232,190,.34)');g.addColorStop(1,'rgba(255,170,90,0)');
+ ctx.fillStyle=g;ctx.fillRect(120,horizon-2,1120,4);
+ ctx.fillStyle='rgba(255,214,160,.10)';ctx.fillRect(120,horizon-7,1120,14);
+ ctx.restore();
+ /* valley fog sheets with soft drifting edges */
+ for(let i=0;i<4;i++){const fy=horizon+34+i*52+Math.sin(f.t*.21+i*1.7)*5;
+  const fg=ctx.createLinearGradient(0,fy-26,0,fy+30);
+  fg.addColorStop(0,'rgba(232,176,150,0)');
+  fg.addColorStop(.5,'rgba(232,176,150,'+(.085-i*.014)+')');
+  fg.addColorStop(1,'rgba(232,176,150,0)');
+  ctx.fillStyle=fg;
+  ctx.beginPath();ctx.moveTo(-40,fy+18);
+  for(let x=-40;x<=W+40;x+=80)ctx.quadraticCurveTo(x+40,fy-6+Math.sin(x*.004+f.t*.3+i)*5,x+80,fy+10);
+  ctx.lineTo(W+40,fy+34);ctx.lineTo(-40,fy+34);ctx.closePath();ctx.fill();}
+ /* foreground pine silhouettes, large + soft = depth of field */
+ ctx.save();
+ for(const side of[-1,1])for(let i=0;i<3;i++){
+  const seg=Math.floor(f.x/260)+i*3+(side>0?40:0);
+  const drift=((hash(seg*1.37+side)*300+f.t*f.speed*.55)%340);
+  const x=side<0?-30+drift*.32+i*46:W+30-drift*.32-i*46;
+  const sc=3.4-i*.55+hash(seg)*.7,base=H+26-i*14;
+  ctx.globalAlpha=.5-i*.11;
+  drawPine(x,base,sc,'#05081a','#1b2142');}
+ ctx.restore();ctx.globalAlpha=1;
+ /* warm highlights / teal shadows colour grade */
+ ctx.save();ctx.globalCompositeOperation='overlay';
+ g=ctx.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,'rgba(38,64,110,.34)');g.addColorStop(.55,'rgba(120,70,60,.10)');
+ g.addColorStop(1,'rgba(255,150,70,.30)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.restore();
+ /* deterministic film grain, subtle */
+ ctx.fillStyle='rgba(255,244,220,.05)';
+ for(let i=0;i<260;i++){const gx=hash(i*12.9+Math.floor(f.t*12)*7.7)*W;
+  const gy=hash(i*78.2+Math.floor(f.t*12)*3.1)*H;
+  ctx.fillRect(gx,gy,1.3,1.3);}
+ ctx.fillStyle='rgba(0,0,10,.06)';
+ for(let i=0;i<180;i++){const gx=hash(i*39.4+Math.floor(f.t*12)*5.3)*W;
+  const gy=hash(i*11.1+Math.floor(f.t*12)*9.7)*H;
+  ctx.fillRect(gx,gy,1.2,1.2);}
+ /* cinematic vignette + soft letterbox falloff (HUD drawn after) */
+ g=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,W*.74);
+ g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.78,'rgba(2,4,18,.18)');
+ g.addColorStop(1,'rgba(1,2,12,.58)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ g=ctx.createLinearGradient(0,0,0,54);
+ g.addColorStop(0,'rgba(1,2,12,.5)');g.addColorStop(1,'rgba(1,2,12,0)');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,54);
+ g=ctx.createLinearGradient(0,H,0,H-54);
+ g.addColorStop(0,'rgba(1,2,12,.55)');g.addColorStop(1,'rgba(1,2,12,0)');
+ ctx.fillStyle=g;ctx.fillRect(0,H-54,W,54);
+}
 function draw(f,isDemo){
  const v=VALLEYS[f.sortie.valley],night=clamp(1-f.dusk/160,0,1);
  const horizon=HORIZON-clamp((f.world.terrain(f.x)-f.y)-170,-160,220)*.16+f.angle*46;
@@ -464,7 +532,7 @@ function draw(f,isDemo){
  const vils=f.world.villages.map(vil=>({vil,d:ahead(vil.x)}))
   .filter(o=>o.d>-160&&o.d<2600).sort((a,b)=>b.d-a.d);
  for(const {vil,d} of vils){
-  const p=proj(f,d,vil.lat,0),s=p.s*1.38;
+  const p=proj(f,d,vil.lat,0),s=p.s*1.72;
   ctx.strokeStyle='rgba(190,145,96,.32)';ctx.lineWidth=Math.max(1,7*s);
   ctx.beginPath();ctx.moveTo(p.x-118*s,p.y+13*s);
   ctx.quadraticCurveTo(p.x,p.y+3*s,p.x+122*s,p.y+14*s);ctx.stroke();
@@ -484,7 +552,7 @@ function draw(f,isDemo){
    rr(p.x-tw/2,p.y+15*s,tw,23*s+3,11);ctx.stroke();
    ctx.fillStyle='#fff0d2';ctx.textAlign='center';ctx.fillText(vil.name,p.x,p.y+15*s+16*s+2);}
   if(vil===tgt&&!isDemo&&f.delivered<f.sortie.letters&&d>-40){
-   const rp=proj(f,d,vil.lat,168),pulse=(78+Math.sin(f.t*3)*6)*Math.max(s,.42);
+   const rp=proj(f,d,vil.lat,168),pulse=(92+Math.sin(f.t*3)*7)*Math.max(s,.5);
    ctx.save();ctx.shadowColor=v.lamp;ctx.shadowBlur=18;
    ctx.strokeStyle=v.lamp;ctx.lineWidth=Math.max(2,3.6*s);ctx.setLineDash([10,8]);
    ctx.lineDashOffset=-f.t*24;
@@ -518,9 +586,7 @@ function draw(f,isDemo){
   rr(far.x-58,far.y-56,116,23,11);ctx.fill();
   ctx.fillStyle='#fff0d2';ctx.textAlign='center';ctx.fillText('HOME STRIP',far.x,far.y-40);}
  drawGliderChase(f);
- g=ctx.createRadialGradient(W/2,H/2,H*.4,W/2,H/2,W*.72);
- g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(2,4,18,.44)');
- ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ drawCinematic(f,horizon);
  if(!isDemo){drawHUD(f,v,tgt);drawTouch();}
  if(showMap&&!isDemo)drawMap(f,v);
  return tgt;

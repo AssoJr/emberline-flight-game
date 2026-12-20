@@ -48,3 +48,16 @@ Screenshot render ulang asli 4x tepat 1280x480, 70-99 KB.
 Skor struktur jujur sesudah poles: ~12/14 (momen desa/ring dan
 kedalaman tanah naik; tetap art canvas, bukan foto/3D).
 Belum submit; submit rencana 21 Des 18.07 WITA.
+
+## Poles sinematik 20 Des malam (permintaan Andi, rendering-only)
+Dari REFERENCE-SHEET: god-ray senja lembut, anamorphic flare,
+kabut lembah berlapis, siluet pinus foreground (depth of field),
+colour grade warm/teal, film grain halus, vignette + letterbox
+falloff di bawah HUD/touch, desa/ring diperbesar lagi (skala 1,72).
+Putaran pertama god-ray/kabut terlalu bergaris — penyebab ditulis,
+alpha diturunkan dan tepi dihaluskan, render ulang. Fisika, HUD
+heading, touch tidak disentuh. Tes: ALL PASS 42/42 surat, 10/12
+landing, touch==keyboard, heading 090→270. Screenshot asli 4x
+tepat 1280x480, 82-113 KB. Skor struktur jujur tetap ~12/14 —
+grade sinematik naik, desa target masih kecil di staging shot,
+tidak diinflasi ke 13. Belum submit; rencana 21 Des 18.07 WITA.

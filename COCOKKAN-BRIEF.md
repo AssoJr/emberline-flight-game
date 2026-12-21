@@ -93,3 +93,37 @@ derajat/frame (110/dtk), posisi maks 2,3m/frame horizontal dan
 1,4m vertikal, tidak ada lompatan. Tes tamat membaik: ALL PASS
 42/42 surat, 11/12 landing, touch==keyboard identik.
 Screenshot final render ulang 4x 1280x480, 87-121 KB.
+
+## Suara + visual hidup 21 Des pagi (gas Andi 09.08-09.09)
+Suara prosedural WebAudio, tanpa file/aset eksternal, offline:
+angin filtered-noise loop mengikuti kecepatan udara, dive, dan
+thermal (volume maks 0,11, filter 320-1300 Hz), lonceng desa
+harmonik hangat dua pukulan saat surat terkirim/desa menyala,
+desis lembut masuk thermal, thud landing, beep start dipertahankan.
+Mulai hanya sesudah gestur pengguna (autoplay policy), tombol Sound
+mematikan semuanya, pause/title/upgrade/debrief/ending menghentikan
+angin bersih tanpa loop numpuk, mode ?shot tetap senyap, tanpa
+AudioContext jadi no-op tanpa error. Tes mock AudioContext 19/19
+PASS: konteks dibuat sekali, restart tidak menumpuk loop, bell
+terpicu saat delivery, whoosh thermal, pause/resume, toggle off/on,
+title stop, thud landing, shot senyap.
+Visual hidup penuh (audit: efek lama ada tapi halus): ledakan
+partikel lantern 46 + gelombang cahaya saat desa menyala, debu
+landing, partikel di-pool tetap 160 tanpa alokasi per frame,
+streamer pita merah/amber berkibar di ujung sayap mengikuti
+kecepatan, sayap flex mengikuti kecepatan/bank/gust, motes ember
+28 melayang, jendela desa flicker hangat, asap cerobong 4 kepul
+naik, kilau sungai bergerak, awan drift waktu + parallax, ember
+thermal 20 per kolom lebih cepat/berkilau, sparkle mengorbit ring
+target, speed streaks menguat saat dive, debu/daun saat skim
+rendah. Fisika/balance/HUD/touch/heading tidak diubah.
+Performa: benchmark render canvas software headless 600 frame,
+sebelum 47,94 ms/frame sesudah 49,17 ms/frame (+1,23 ms, ~2,6%;
+raster software bukan FPS HP — di browser GPU jauh lebih ringan),
+FPS tetap mengikuti layar 60/120 dan kecepatan game
+Hz-independent. Screenshot render ulang asli kode game 4x tepat
+1280x480, 84-117 KB, HUD terbaca, tidak ramai. Tes tamat ulang:
+ALL PASS 42/42 surat, 11/12 landing, touch==keyboard identik,
+heading 090-270. Skor struktur jujur tetap ~12/14, tidak
+diinflasi. Submit hari ini 21 Des 18.07 WITA, tutup 20.00;
+bundle submit wajib memuat sesi suara+visual ini juga.

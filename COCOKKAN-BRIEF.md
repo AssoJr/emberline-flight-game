@@ -127,3 +127,22 @@ ALL PASS 42/42 surat, 11/12 landing, touch==keyboard identik,
 heading 090-270. Skor struktur jujur tetap ~12/14, tidak
 diinflasi. Submit hari ini 21 Des 18.07 WITA, tutup 20.00;
 bundle submit wajib memuat sesi suara+visual ini juga.
+
+## Tweak jurnal 21 Des 09.43 (gas + izin risiko Andi)
+Audit jurnal vs EMBERLINE: dosis juice sudah tergradasi (tanpa
+screen shake/flash, burst besar 46 partikel hanya saat delivery,
+ambient alpha kecil, angin maks 0,11), onboarding tanpa dinding
+teks. Satu celah menit pertama diperbaiki: pesan pembuka
+"Catch an ember thermal to climb" (5 dtk) diganti
+"Fly through the lantern ring — ember thermals lift you" (6 dtk)
+supaya tujuan antar surat lewat ring tertangkap <10 detik pertama,
+thermal tetap disebut sebagai alat naik. Debu akhir sortie ditukar
+sesuai juice tergradasi: landing sukses 30→42 partikel, crash
+42→30 (sebelumnya kebalik). Fisika/HUD/touch/heading tidak diubah.
+Screenshot tidak berubah: staging shot1 msgT=0, shot2-4 menimpa
+pesan sendiri; md5 shot1-4 identik dengan versi suara+visual,
+tetap asli 1280x480, 84-117 KB. Tes ulang: node test.cjs ALL PASS
+42/42 surat, 11/12 landing, heading 090→270, touch==keyboard;
+node main.ts jalan, dossier tertulis. Skor jujur tetap ~12/14.
+Submit hari ini 21 Des 18.07 WITA, tutup 20.00; bundle submit
+wajib memuat sesi tweak jurnal ini juga.

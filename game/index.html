@@ -70,7 +70,7 @@ function newFlight(sortie,stats,seed,mode){
  return{sortie,stats,mode,world:w,t:0,dusk:sortie.dusk+stats.duskBonus,
   x:260,y:w.home.y-260,vx:120,vxCur:120,vy:0,angle:0,pitchVel:0,speed:120,dir:1,trim:0,
   heading:90,bank:0,delivered:0,score:0,done:false,crashed:false,landed:false,
-  msg:'Catch an ember thermal to climb',msgT:5,thermalTime:0,maxAlt:0,gust:0};}
+  msg:'Fly through the lantern ring — ember thermals lift you',msgT:6,thermalTime:0,maxAlt:0,gust:0};}
 /* Heading is live state: it swings through the turn (090 eastbound,
    270 westbound) instead of snapping, and trim/gusts nudge the readout. */
 function headingOf(f){return ((Math.round(f.heading+f.trim*6+f.gust*.12)%360)+360)%360}
@@ -938,7 +938,7 @@ function frame(ts){
    stepFlight(flight,ctl,dt);
    if(flight.delivered>before){deliveryBell();deliveryBurst(flight)}
    if(flight.done){totalScore+=flight.score;stopWind();thud(flight.landed);
-    spawnBurst(640,438,1,flight.landed?30:42,190);
+    spawnBurst(640,438,1,flight.landed?42:30,190);
     if(flight.landed)bell(523.25,.16,.5);
     if(flight.landed&&sortieIdx>=11){screen='ending';feats.add(FEATS[15]);}
     else if(flight.landed){const r=rng(Date.now()%100000);

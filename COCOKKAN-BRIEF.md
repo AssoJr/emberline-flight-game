@@ -61,3 +61,35 @@ landing, touch==keyboard, heading 090→270. Screenshot asli 4x
 tepat 1280x480, 82-113 KB. Skor struktur jujur tetap ~12/14 —
 grade sinematik naik, desa target masih kecil di staging shot,
 tidak diinflasi ke 13. Belum submit; rencana 21 Des 18.07 WITA.
+
+## Poles final 21 Des pagi (pertanyaan Andi, rendering-only)
+Diagnosis sebelum fix: desa target shot2 kecil dan sebagian tertutup
+ring/sayap, label nama di bawah rumah kepotong sayap, tanah depan
+gelap/flat karena alpha patch ladang terlalu tipis. Fix terarah:
+desa target skala 1,5x dari skala desa biasa + kolam cahaya lantern +
+jendela menyala, label nama desa target dipindah di atas atap dan
+di-clamp dalam frame, ring diperkecil (92→64) dan dinaikkan
+(168→215) supaya tidak menutupi desa, label surat di-clamp, patch
+ladang/kontur diperkuat + jalur cahaya lantern di tanah depan.
+Glider/HUD/touch/heading/fisika tidak disentuh. Tes: ALL PASS
+42/42 surat, 10/12 landing, touch==keyboard, heading 090→270.
+Screenshot asli render kode game 4x tepat 1280x480, 86-121 KB.
+Skor struktur jujur tetap ~12/14 (momen desa sekarang terbaca,
+tapi desa masih sebagian di belakang sayap di shot2 — tidak
+diinflasi ke 13). Fallback commit 0250ecb tetap aman. Submit
+rencana hari ini 21 Des 18.07 WITA, tutup 20.00; bundle submit
+wajib memuat sesi poles final ini juga.
+
+## Cek smoothness 21 Des (pertanyaan Andi)
+Diagnosis terukur sebelum fix: belok membalik vx seketika
+(lompatan 228/frame), speed dipotong seketika 12/frame, trim tidak
+pernah kembali ke nol (bank miring terus), frame loop dt tetap
+1/60 (layar 120Hz = game 2x cepat). Fix tanpa ubah keseimbangan:
+vx di-ease (maks lompatan 9,6/frame), potongan speed seketika
+dihapus (maks 0,31/frame saat belok), trim meluruh ke nol dan bank
+balik tegak sesudah tombol dilepas, pitch di-ease, delta-time asli
+di-clamp 1/240-0,05 dtk. Heading berputar kontinu maks 1,83
+derajat/frame (110/dtk), posisi maks 2,3m/frame horizontal dan
+1,4m vertikal, tidak ada lompatan. Tes tamat membaik: ALL PASS
+42/42 surat, 11/12 landing, touch==keyboard identik.
+Screenshot final render ulang 4x 1280x480, 87-121 KB.
